@@ -1,0 +1,57 @@
+{
+  "name": "lingui-auto-translate",
+  "version": "1.0.0",
+  "description": "Auto-translate Lingui PO files using AI",
+  "type": "module",
+  "bin": {
+    "lingui-auto-translate": "./bin/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node bin/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:unit": "node --import tsx --test test/po-parser.test.ts test/placeholder.test.ts",
+    "test:integration": "node --import tsx --test test/translator.test.ts"
+  },
+  "keywords": [
+    "lingui",
+    "i18n",
+    "translation",
+    "ai",
+    "localization",
+    "po",
+    "gettext"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ai-sdk/anthropic": "^1.0.0",
+    "@ai-sdk/openai": "^1.0.0",
+    "@inkjs/ui": "^2.0.0",
+    "ai": "^4.0.0",
+    "gettext-parser": "^8.0.0",
+    "ink": "^5.0.1",
+    "meow": "^13.2.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/gettext-parser": "^4.0.4",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "dotenv": "^16.4.0",
+    "tsup": "^8.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

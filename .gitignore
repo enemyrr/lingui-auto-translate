@@ -1,0 +1,9 @@
+/node_modules
+/dist
+/build
+/logs
+/tmp
+/temp
+
+.env
+.env.local

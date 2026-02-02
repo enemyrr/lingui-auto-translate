@@ -1,0 +1,35 @@
+# German translations
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Hello"
+msgstr ""
+
+msgid "Welcome, {name}!"
+msgstr ""
+
+msgid "You have {0} new messages"
+msgstr ""
+
+msgid "Click <0>here</0> to continue"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Are you sure you want to delete {documentName}?"
+msgstr ""
+
+msgid "Page {0} of {1}"
+msgstr ""
+
+msgid "<0>Bold</0> and <1>italic</1> text"
+msgstr ""
+
+msgid "Loading..."
+msgstr ""

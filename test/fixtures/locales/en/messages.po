@@ -1,0 +1,35 @@
+# English source messages
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Hello"
+msgstr "Hello"
+
+msgid "Welcome, {name}!"
+msgstr "Welcome, {name}!"
+
+msgid "You have {0} new messages"
+msgstr "You have {0} new messages"
+
+msgid "Click <0>here</0> to continue"
+msgstr "Click <0>here</0> to continue"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Are you sure you want to delete {documentName}?"
+msgstr "Are you sure you want to delete {documentName}?"
+
+msgid "Page {0} of {1}"
+msgstr "Page {0} of {1}"
+
+msgid "<0>Bold</0> and <1>italic</1> text"
+msgstr "<0>Bold</0> and <1>italic</1> text"
+
+msgid "Loading..."
+msgstr "Loading..."
