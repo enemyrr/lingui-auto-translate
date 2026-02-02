@@ -9,7 +9,7 @@ interface FileConfig {
   sourceLanguage?: string;
   model?: string;
   batchSize?: number;
-  provider?: "openai" | "anthropic";
+  concurrency?: number;
 }
 
 export function loadConfigFile(cwd: string = process.cwd()): FileConfig | null {
@@ -27,13 +27,6 @@ export function loadConfigFile(cwd: string = process.cwd()): FileConfig | null {
   }
 }
 
-export function getApiKeyFromEnv(provider: "openai" | "anthropic"): string | undefined {
-  if (provider === "anthropic") {
-    return process.env.ANTHROPIC_API_KEY;
-  }
-  return process.env.OPENAI_API_KEY;
-}
-
 export function mergeConfig(
   flags: CLIFlags,
   fileConfig: FileConfig | null
@@ -41,21 +34,19 @@ export function mergeConfig(
   return {
     translationsDir: flags.dir || fileConfig?.translationsDir,
     sourceLanguage: flags.source || fileConfig?.sourceLanguage,
-    model: flags.model || fileConfig?.model || "gpt-4o-mini",
-    provider: (flags.provider as "openai" | "anthropic") || fileConfig?.provider || "openai",
-    batchSize: fileConfig?.batchSize || 5,
+    model: flags.model || fileConfig?.model || "gpt-5-mini-2025-08-07",
+    batchSize: flags.batchSize || fileConfig?.batchSize || 10,
+    concurrency: flags.concurrency || fileConfig?.concurrency || 5,
     dryRun: flags.dryRun || false,
-    apiKey: flags.apiKey || getApiKeyFromEnv(
-      (flags.provider as "openai" | "anthropic") || fileConfig?.provider || "openai"
-    ) || "",
+    apiKey: flags.apiKey || process.env.OPENAI_API_KEY || "",
   };
 }
 
 export function createDefaultConfig(): Partial<AppConfig> {
   return {
-    model: "gpt-4o-mini",
-    provider: "openai",
-    batchSize: 5,
+    model: "gpt-5-mini-2025-08-07",
+    batchSize: 10,
+    concurrency: 5,
     dryRun: false,
     targetLanguages: [],
   };

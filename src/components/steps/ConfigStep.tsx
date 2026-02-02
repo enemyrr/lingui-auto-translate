@@ -5,7 +5,6 @@ import {
   detectTranslationsDir,
   detectLanguages,
 } from "../../lib/po-parser.js";
-import { getApiKeyFromEnv } from "../../lib/config.js";
 import type { AppConfig } from "../../types.js";
 
 interface ConfigStepProps {
@@ -18,7 +17,6 @@ type ConfigPhase =
   | "translations-dir"
   | "source-language"
   | "target-languages"
-  | "provider"
   | "api-key"
   | "complete";
 
@@ -33,9 +31,6 @@ export function ConfigStep({ initialConfig, onComplete }: ConfigStepProps) {
   );
   const [targetLanguages, setTargetLanguages] = useState<string[]>(
     initialConfig.targetLanguages || []
-  );
-  const [provider, setProvider] = useState<"openai" | "anthropic">(
-    initialConfig.provider || "openai"
   );
   const [apiKey, setApiKey] = useState(initialConfig.apiKey || "");
   const [dirInput, setDirInput] = useState("");
@@ -69,9 +64,9 @@ export function ConfigStep({ initialConfig, onComplete }: ConfigStepProps) {
         sourceLanguage,
         targetLanguages,
         apiKey,
-        provider,
-        model: provider === "openai" ? "gpt-4o-mini" : "claude-3-haiku-20240307",
-        batchSize: initialConfig.batchSize || 5,
+        model: initialConfig.model || "gpt-5-mini-2025-08-07",
+        batchSize: initialConfig.batchSize || 10,
+        concurrency: initialConfig.concurrency || 5,
         dryRun: initialConfig.dryRun || false,
       });
     }
@@ -96,15 +91,9 @@ export function ConfigStep({ initialConfig, onComplete }: ConfigStepProps) {
 
   const handleTargetSelect = (values: string[]) => {
     setTargetLanguages(values);
-    setPhase("provider");
-  };
-
-  const handleProviderSelect = (value: string) => {
-    const selectedProvider = value as "openai" | "anthropic";
-    setProvider(selectedProvider);
 
     // Check for existing API key in environment
-    const envKey = getApiKeyFromEnv(selectedProvider);
+    const envKey = process.env.OPENAI_API_KEY;
     if (envKey) {
       setApiKey(envKey);
       setPhase("complete");
@@ -179,36 +168,14 @@ export function ConfigStep({ initialConfig, onComplete }: ConfigStepProps) {
     );
   }
 
-  if (phase === "provider") {
-    return (
-      <Box flexDirection="column">
-        <Text color="gray">
-          Source: {sourceLanguage.toUpperCase()} → Targets:{" "}
-          {targetLanguages.map((l) => l.toUpperCase()).join(", ")}
-        </Text>
-        <Box marginTop={1} flexDirection="column">
-          <Text bold>Select AI provider:</Text>
-          <Select
-            options={[
-              { label: "OpenAI (GPT-4o-mini)", value: "openai" },
-              { label: "Anthropic (Claude 3 Haiku)", value: "anthropic" },
-            ]}
-            onChange={handleProviderSelect}
-          />
-        </Box>
-      </Box>
-    );
-  }
-
   if (phase === "api-key") {
-    const envVarName = provider === "openai" ? "OPENAI_API_KEY" : "ANTHROPIC_API_KEY";
     return (
       <Box flexDirection="column">
         <Text color="yellow">
-          No {envVarName} found in environment.
+          No OPENAI_API_KEY found in environment.
         </Text>
         <Box marginTop={1}>
-          <Text>Enter API key: </Text>
+          <Text>Enter OpenAI API key: </Text>
           <TextInput
             value={apiKey}
             onChange={setApiKey}

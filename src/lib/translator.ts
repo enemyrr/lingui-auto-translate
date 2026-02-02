@@ -1,6 +1,5 @@
 import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
-import { createAnthropic } from "@ai-sdk/anthropic";
 import {
   protectPlaceholders,
   restorePlaceholders,
@@ -10,7 +9,6 @@ import type { TranslationEntry, TranslatedEntry } from "../types.js";
 
 export interface TranslatorConfig {
   apiKey: string;
-  provider: "openai" | "anthropic";
   model: string;
   sourceLanguage: string;
   targetLanguage: string;
@@ -62,11 +60,6 @@ function getLanguageName(code: string): string {
 }
 
 function createModel(config: TranslatorConfig) {
-  if (config.provider === "anthropic") {
-    const anthropic = createAnthropic({ apiKey: config.apiKey });
-    return anthropic(config.model);
-  }
-
   const openai = createOpenAI({ apiKey: config.apiKey });
   return openai(config.model);
 }
@@ -250,15 +243,11 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function testApiKey(
-  apiKey: string,
-  provider: "openai" | "anthropic"
-): Promise<boolean> {
+export async function testApiKey(apiKey: string): Promise<boolean> {
   try {
     const config: TranslatorConfig = {
       apiKey,
-      provider,
-      model: provider === "openai" ? "gpt-5.2-2025-12-11" : "claude-haiku-4-5-20251001",
+      model: "gpt-5-mini-2025-08-07",
       sourceLanguage: "en",
       targetLanguage: "es",
     };

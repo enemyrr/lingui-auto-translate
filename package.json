@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "test:unit": "node --import tsx --test test/po-parser.test.ts test/placeholder.test.ts",
-    "test:integration": "node --import tsx --test test/translator.test.ts"
+    "test:integration": "node --import tsx --test test/translator.test.ts",
+    "test:e2e": "node --import tsx --test test/e2e.test.ts"
   },
   "keywords": [
     "lingui",
@@ -33,7 +34,6 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@ai-sdk/anthropic": "^1.0.0",
     "@ai-sdk/openai": "^1.0.0",
     "@inkjs/ui": "^2.0.0",
     "ai": "^4.0.0",

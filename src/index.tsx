@@ -11,28 +11,30 @@ const cli = meow(
     $ lingui-auto-translate [options]
 
   Options
-    --dir, -d        Translations directory path
-    --source, -s     Source language code
-    --dry-run        Preview without saving changes
-    --api-key        API key (or use OPENAI_API_KEY / ANTHROPIC_API_KEY env)
-    --provider, -p   AI provider: openai or anthropic (default: openai)
-    --model, -m      Model to use (default: gpt-4o-mini or claude-3-haiku)
-    --help           Show this help message
-    --version        Show version
+    --dir, -d           Translations directory path
+    --source, -s        Source language code
+    --dry-run           Preview without saving changes
+    --api-key           API key (or use OPENAI_API_KEY env)
+    --model, -m         Model to use (default: gpt-5-mini-2025-08-07)
+    --batch-size, -b    Entries per API call (default: 10)
+    --concurrency, -c   Parallel API calls (default: 5)
+    --help              Show this help message
+    --version           Show version
 
   Examples
     $ lingui-auto-translate
     $ lingui-auto-translate --dir ./locales --source en
     $ lingui-auto-translate --dry-run
-    $ lingui-auto-translate --provider anthropic --api-key sk-...
+    $ lingui-auto-translate --concurrency 10 --batch-size 20
 
   Configuration
     You can also create a .lingui-translate.json file:
     {
       "translationsDir": "./lib/translations",
       "sourceLanguage": "sv",
-      "model": "gpt-4o-mini",
-      "batchSize": 5
+      "model": "gpt-5-mini-2025-08-07",
+      "batchSize": 10,
+      "concurrency": 5
     }
 `,
   {
@@ -53,13 +55,17 @@ const cli = meow(
       apiKey: {
         type: "string",
       },
-      provider: {
-        type: "string",
-        shortFlag: "p",
-      },
       model: {
         type: "string",
         shortFlag: "m",
+      },
+      batchSize: {
+        type: "number",
+        shortFlag: "b",
+      },
+      concurrency: {
+        type: "number",
+        shortFlag: "c",
       },
     },
   }
@@ -72,8 +78,9 @@ const flags: CLIFlags = {
   source: cli.flags.source,
   dryRun: cli.flags.dryRun,
   apiKey: cli.flags.apiKey,
-  provider: cli.flags.provider,
   model: cli.flags.model,
+  batchSize: cli.flags.batchSize,
+  concurrency: cli.flags.concurrency,
 };
 
 const initialConfig = mergeConfig(flags, fileConfig);

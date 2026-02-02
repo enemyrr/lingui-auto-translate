@@ -86,18 +86,22 @@ export function restorePlaceholders(
   let result = translated;
 
   for (const [token, original] of placeholderMap.placeholders) {
-    // Handle case where token might have extra spaces added by AI
-    const tokenPattern = new RegExp(
-      token.replace(/__/g, "\\s*__\\s*").replace(/(\d+)/g, "\\s*$1\\s*"),
-      "g"
-    );
-    result = result.replace(tokenPattern, original);
+    // First try exact match
+    result = result.replace(new RegExp(escapeRegExp(token), "g"), original);
 
-    // Also try exact match
-    result = result.replace(new RegExp(token, "g"), original);
+    // Handle case where AI might add spaces inside the token (e.g., "__ PH0 __")
+    const tokenWithSpaces = token
+      .replace(/__/g, "__\\s*")
+      .replace(/(\d+)/, "\\s*$1\\s*");
+    const tokenPattern = new RegExp(tokenWithSpaces, "g");
+    result = result.replace(tokenPattern, original);
   }
 
   return result;
+}
+
+function escapeRegExp(string: string): string {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**

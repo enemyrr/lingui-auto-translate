@@ -37,9 +37,9 @@ export interface AppConfig {
   sourceLanguage: string;
   targetLanguages: string[];
   apiKey: string;
-  provider: "openai" | "anthropic";
   model: string;
   batchSize: number;
+  concurrency: number;
   dryRun: boolean;
 }
 
@@ -48,8 +48,9 @@ export interface CLIFlags {
   source?: string;
   dryRun?: boolean;
   apiKey?: string;
-  provider?: string;
   model?: string;
+  batchSize?: number;
+  concurrency?: number;
 }
 
 export type Step = "config" | "scan" | "translate" | "review";
